@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Godhuli</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon_192.jpg">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Godhuli</h1>
+  </header>
+
+  <main>
+    <section id="auth-area" class="card"></section>
+    <section id="listing-form" class="card" style="display:none">
+      <h3>Post New Listing</h3>
+      <input id="title" placeholder="Title">
+      <textarea id="desc" placeholder="Description"></textarea>
+      <input id="price" type="number" placeholder="Price">
+      <input id="image" type="file" accept="image/*">
+      <button id="submit-listing">Publish</button>
+    </section>
+
+    <section id="listings"></section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
