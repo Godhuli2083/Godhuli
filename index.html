@@ -3,30 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Godhuli</title>
+  <title>GODHULI</title>
+  <link rel="icon" href="icons/icon_192.jpg" type="image/x-icon">
   <link rel="stylesheet" href="styles.css">
-  <!-- PWA -->
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icons/icon_192.jpg">
 </head>
 <body>
-  <header class="app-header">
-    <h1>Godhuli</h1>
-  </header>
+  <div id="MainBody">
+    <div id="HeaderBox">
+      <img src="icons/icon_192.jpg">
+      <h1>Godhuli Market</h1>
+      
+      <div class="header-actions">
+        <!-- NEW: User Profile -->
+        <div id="user-profile-wrapper" class="hidden">
+          <img id="userAvatar" class="user-avatar" src="" alt="Profile">
+        </div>
 
-  <main>
-    <section id="auth-area" class="card"></section>
-    <section id="listing-form" class="card" style="display:none">
-      <h3>Post New Listing</h3>
-      <input id="title" placeholder="Title">
-      <textarea id="desc" placeholder="Description"></textarea>
-      <input id="price" type="number" placeholder="Price">
-      <input id="image" type="file" accept="image/*">
-      <button id="submit-listing">Publish</button>
-    </section>
+        <!-- Cart -->
+        <div class="cart-wrapper">
+          <button id="CartButton" class="cart-button" aria-label="Open cart">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
+                stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span id="CartCount" class="cart-count">0</span>
+          </button>
+        </div>
 
-    <section id="listings"></section>
-  </main>
+        <!-- Menu -->
+        <div class="menu-wrapper">
+          <button id="MenuToggle" class="menu-toggle" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <ul id="MenuSelect" class="menu-dropdown" role="menu">
+            <li role="menuitem" data-href="./LoginPage/LoginIndex.html" id="menuLoginBtn">Login</li>
+            <li role="menuitem" data-href="./AdminPage/AdminLoginPage/AdminLoginIndex.html">Admin</li>
+            <li role="menuitem" data-href="./CartPage/CartIndex.html">Open Cart</li>
+            <li role="menuitem" data-href="./SellingPage/SellingIndex.html">Buy Now</li>
+            <li role="menuitem" id="menuLogoutBtn" class="hidden" style="color: #e74c3c;">Logout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <main>
+      <!-- General block: goods grid -->
+      <div id="general-block">
+        <div id="goods-container"></div>
+      </div>
+
+      <!-- Detail block: hidden by default -->
+      <div id="detail-block" class="hidden">
+        <button id="btnCloseDetail" class="close-detail" aria-label="Close detail">✕</button>
+        <div id="detail-content"></div>
+      </div>
+    </main>
+    
+    <div id="FooterBox">
+      <a href="AdminPage/AdminLoginPage/AdminLoginIndex.html">Admin</a>
+      <a href="LoginPage/LoginIndex.html" id="footerAuthLink">Login</a>
+    </div>
+  </div>
 
   <script type="module" src="app.js"></script>
 </body>

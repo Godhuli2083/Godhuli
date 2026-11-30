@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link rel="icon" href="../../icons/icon_192.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="AdminDashboardStyle.css">
+</head>
+<body>
+  <div id="MainBody">
+    <div id="HeaderBox">
+      <img src="../../icons/icon_192.jpg" alt="Godhuli logo">
+      <h1>Admin Dashboard</h1>
+    </div>
+
+    <main>
+      <div class="card">
+        <div class="panel-header">
+          <div>
+            <h2>Welcome</h2>
+            <p id="userInfo">Loading...</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnChangePassword" class="btn-secondary">Change Password</button>
+            <button id="btnLogout" class="btn-logout">Log Out</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Visible to everyone (Manager and Editor) -->
+        <button class="dash-btn" onclick="window.location.href='../AddGoodsPage/AddGoodsIndex.html'">
+          <span class="icon">📦</span>
+          <span>Manage Goods</span>
+        </button>
+
+        <button class="dash-btn" onclick="window.location.href='../ManageUserPage/ManageUserIndex.html'">
+          <span class="icon">👥</span>
+          <span>Control Users</span>
+        </button>
+
+        <!-- Visible ONLY to Admin Manager -->
+        <button id="btnAddAdmin" class="dash-btn hidden" onclick="window.location.href='../AddAdminPage/AddAdminIndex.html'">
+          <span class="icon">🛡️</span>
+          <span>Add New Admin</span>
+        </button>
+      </div>
+    </main>
+    <div id="FooterBox">
+      <a href="../../index.html">Visit Market</a>
+      <a href="../AddGoodsPage/AddGoodsIndex.html">Add Items</a>
+      <a href="../ManageUserPage/ManageUserIndex.html">Manage Users</a>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div id="passwordModal" class="modal hidden">
+    <div class="modal-content card">
+      <h2>Change Password</h2>
+      <form id="changePasswordForm">
+        <label for="newPassword">New Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="newPassword" required minlength="6">
+          <button type="button" class="toggle-password" aria-label="Show password">👁️</button>
+        </div>
+
+        <label for="confirmPassword">Confirm New Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="confirmPassword" required minlength="6">
+          <button type="button" class="toggle-password" aria-label="Show password">👁️</button>
+        </div>
+
+        <p id="passwordMsg" class="msg" role="status" aria-live="polite"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="btnCancelPassword" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="AdminDashboardScript.js"></script>
+</body>
+</html>

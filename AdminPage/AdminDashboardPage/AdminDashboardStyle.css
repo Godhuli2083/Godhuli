@@ -1,0 +1,179 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+  background: linear-gradient(135deg, #999, #aaa);
+  color: #000;
+}
+
+#MainBody {
+  width: 90%;
+  max-width: 1000px;
+  background: linear-gradient(135deg, #f77, #faa);
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 10px;
+}
+
+#HeaderBox {
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #333, #555);
+}
+#HeaderBox img { width: 60px; height: 60px; border-radius: 50%; }
+#HeaderBox h1 { font-size: 1.6rem; color: #f00; margin: 0; }
+
+/* Utilities */
+.hidden { display: none !important; }
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+}
+
+/* Header Panel */
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.panel-header h2 { margin: 0 0 0.5rem 0; }
+.panel-header p { margin: 0; color: #555; }
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Buttons */
+button {
+  padding: .6rem 1.2rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-primary { background: #2c7be5; color: #fff; }
+.btn-primary:hover { background: #1a5fc0; }
+.btn-secondary { background: #eee; color: #333; border: 1px solid #ccc; }
+.btn-secondary:hover { background: #ddd; }
+.btn-logout { background: #c0392b; color: #fff; }
+.btn-logout:hover { background: #992d22; }
+
+/* Dashboard Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.dash-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: #fff;
+  color: #333;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 2rem 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.dash-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.15);
+  border-color: #2c7be5;
+  background: #f8faff;
+}
+.dash-btn .icon {
+  font-size: 2.5rem;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+.modal-content {
+  width: 100%;
+  max-width: 400px;
+  margin: 0;
+}
+.modal-content h2 { margin-top: 0; }
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Forms & Password Toggle */
+label {
+  display: block;
+  margin: .75rem 0 .25rem;
+  font-size: .9rem;
+  font-weight: 600;
+}
+input {
+  width: 100%;
+  padding: .6rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+.password-wrapper input { margin: 0; padding-right: 45px; }
+.toggle-password {
+  position: absolute;
+  right: 5px; top: 50%; transform: translateY(-50%);
+  width: 35px; height: 35px;
+  padding: 0; margin: 0;
+  background: transparent; border: none; color: #666;
+  font-size: 1.2rem; cursor: pointer;
+}
+.toggle-password:hover { background: transparent; color: #000; }
+
+.msg { min-height: 1.2em; font-size: .9rem; margin: .5rem 0; }
+.msg.error { color: #c0392b; }
+.msg.success { color: #27ae60; }
+
+/* Footer Box */
+#FooterBox {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  background: linear-gradient(135deg, #cc0, #ee0);
+  padding: 10px;
+  margin-top: 30px;
+}
+#FooterBox a {
+  font-size: 20px;
+  font-weight: bold;
+}

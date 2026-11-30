@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login – Godhuli</title>
+  <link rel="icon" href="../../icons/icon_192.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="AdminLoginStyle.css">
+</head>
+<body>
+  <div id="MainBody">
+    <div id="HeaderBox">
+      <img src="../../icons/icon_192.jpg" alt="Godhuli logo">
+      <h1>Godhuli Admin</h1>
+    </div>
+
+    <main>
+      <!-- Login form -->
+      <section id="login-section" class="card">
+        <h2>Admin Sign In</h2>
+        <form id="adminLoginForm" novalidate>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="username" required>
+
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+            <button type="button" id="togglePassword" class="toggle-password" aria-label="Show password">👁️</button>
+          </div>
+
+          <!-- Forgot Password Link -->
+          <div style="text-align: right; margin-bottom: 1rem;">
+            <a href="#" id="forgotPasswordLink" style="font-size: 0.9rem; color: #2c7be5; text-decoration: none;">Forgot Password?</a>
+          </div>
+
+          <button type="submit" id="btnLogin">Sign In</button>
+        </form>
+        <p id="loginMsg" class="msg" role="status" aria-live="polite"></p>
+        <p class="hint">
+          User account? <a href="../../LoginPage/LoginIndex.html">Go to user login</a>
+        </p>
+      </section>
+
+      <!-- Hidden Logged-in Panel -->
+      <section id="panel-section" class="card hidden">
+        <div class="panel-header">
+          <h2>Admin Panel</h2>
+          <button id="btnLogout" class="btn-logout">Log Out</button>
+        </div>
+        <p>Signed in as <strong id="whoami"></strong> (<span id="roleLabel"></span>)</p>
+      </section>
+    </main>
+    <div id="FooterBox">
+      <a href="../../index.html">Visit Market</a>
+      <a href="../AdminDashboardPage/AdminDashboardIndex.html">Admin Dashboard</a>
+      <a href="../AddGoodsPage/AddGoodsIndex.html">Add Items</a>
+      <a href="../ManageUserPage/ManageUserIndex.html">Manage Users</a>            
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal Popup -->
+  <div id="forgotPasswordModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Reset Password</h2>
+      <p style="font-size: 0.9rem; color: #555; margin-bottom: 1rem;">
+        Enter your email and we will send you a link to reset your password.
+      </p>
+      <form id="forgotPasswordForm">
+        <label for="resetEmail">Email</label>
+        <input type="email" id="resetEmail" required>
+        
+        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+          <button type="button" id="btnCancelReset" class="btn-secondary" style="flex: 1; padding: 0.6rem; border-radius: 6px; border: 1px solid #ccc; cursor: pointer;">Cancel</button>
+          <button type="submit" class="btn-primary" style="flex: 1; padding: 0.6rem; border-radius: 6px; border: none; background: #2c7be5; color: #fff; cursor: pointer;">Send Link</button>
+        </div>
+      </form>
+      <p id="resetMsg" class="msg"></p>
+    </div>
+  </div>
+
+  <script type="module" src="AdminLoginScript.js"></script>
+</body>
+</html>

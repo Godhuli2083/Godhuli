@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Admins</title>
+  <link rel="icon" href="../../icons/icon_192.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="AddAdminStyle.css">
+</head>
+<body>
+  <div id="MainBody">
+    <div id="HeaderBox">
+      <img src="../../icons/icon_192.jpg" alt="Godhuli logo">
+      <h1>Manage Admins</h1>
+    </div>
+
+    <main>
+      <!-- Back button -->
+      <div style="margin-bottom: 1rem;">
+        <button class="btn-secondary" onclick="window.location.href='../AdminDashboardPage/AdminDashboardIndex.html'">← Back to Dashboard</button>
+      </div>
+
+      <!-- Add New Admin Form -->
+      <div class="card">
+        <h2>Add New Admin</h2>
+        <form id="addAdminForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newEmail">Email</label>
+              <input type="email" id="newEmail" required>
+            </div>
+            <div class="form-group">
+              <label for="newPassword">Temporary Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="newPassword" required minlength="6">
+                <button type="button" class="toggle-password" aria-label="Show password">👁️</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="newRole">Role</label>
+              <select id="newRole">
+                <option value="admin_editor">Admin Editor</option>
+                <option value="admin_manager">Admin Manager</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>&nbsp;</label>
+              <button type="submit" class="btn-primary">Add Admin</button>
+            </div>
+          </div>
+        </form>
+        <p id="addMsg" class="msg"></p>
+      </div>
+
+      <!-- List of Admins -->
+      <div class="card">
+        <h2>Current Admins</h2>
+        <div class="table-responsive">
+          <table id="adminTable">
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody">
+              <!-- Rows injected by JS -->
+            </tbody>
+          </table>
+        </div>
+        <p id="tableMsg" class="msg"></p>
+      </div>
+    </main>
+    <div id="FooterBox">
+      <a href="../../index.html">Visit Market</a>
+      <a href="../AdminDashboardPage/AdminDashboardIndex.html">Admin Dashboard</a>
+      <a href="../ManageUserPage/ManageUserIndex.html">Manage Users</a>      
+    </div>
+  </div>
+
+  <script type="module" src="AddAdminScript.js"></script>
+</body>
+</html>
