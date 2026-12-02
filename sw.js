@@ -1,4 +1,4 @@
-const CACHE = 'godhuli-v1';
+const CACHE = 'godhuli-v2';
 const ASSETS = [
   './',
   './index.html',
