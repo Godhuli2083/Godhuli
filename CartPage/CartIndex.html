@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart – Godhuli</title>
+  <link rel="icon" href="../icons/icon_192.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="CartStyle.css">
+</head>
+<body>
+  <div id="MainBody">
+    <div id="HeaderBox">
+      <img src="../icons/icon_192.jpg" alt="Godhuli logo">
+      <h1>Your Shopping Cart</h1>
+    </div>
+
+    <main>
+      <div style="margin-bottom: 1rem;">
+        <button class="btn-secondary" onclick="window.location.href='../index.html'">← Continue Shopping</button>
+      </div>
+
+      <!-- Empty Cart Message -->
+      <div id="emptyCartMsg" class="card hidden" style="text-align: center;">
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added anything yet.</p>
+        <button class="btn-primary" onclick="window.location.href='../index.html'">Go to Market</button>
+      </div>
+
+      <!-- Cart Content -->
+      <div id="cartContent" class="card hidden">
+        <div class="table-responsive">
+          <table id="cartTable">
+            <thead>
+              <tr>
+                <th style="width: 40px;">
+                  <input type="checkbox" id="selectAll" title="Select All">
+                </th>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="cartTableBody">
+              <!-- Items injected by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Selected Items:</span>
+            <span id="totalItems">0</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total Price:</span>
+            <span id="totalPrice">Rs. 0.00</span>
+          </div>
+          <button id="btnCheckout" class="btn-primary" style="width: 100%; margin-top: 1rem;">Proceed to Checkout</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: Item Detail Popup -->
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-content" style="max-width: 450px;">
+      <button id="btnCloseDetail" class="close-detail" aria-label="Close detail">✕</button>
+      <div id="detailContent">
+        <!-- Content injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="CartScript.js"></script>
+</body>
+</html>

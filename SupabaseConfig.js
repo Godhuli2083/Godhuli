@@ -3,6 +3,7 @@ export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiO
 
 export const CLOUDINARY_CLOUD_NAME    = 'rr7r32ol';
 export const CLOUDINARY_UPLOAD_PRESET = 'godhuli_photo_preset';
+export const USER_PHOTO_PRESET = 'user_photo_preset';
 
 // Optional: app-wide settings
 export const APP_NAME     = 'Godhuli';

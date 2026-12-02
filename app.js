@@ -48,8 +48,56 @@ async function checkUserSession() {
 
     const user = session.user;
     const defaultAvatar = `https://ui-avatars.com/api/?name=${user.email}&background=random&color=fff`;
-    avatar.src = user.user_metadata?.avatar_url || user.user_metadata?.picture || defaultAvatar;
-    avatar.title = user.email;
+    
+    // 1. Check if profile exists in our DB
+    let { data: profile } = await supabase
+      .from('UserProfile_Table')
+      .select('avatar_url, full_name')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    // 2. If NO profile exists, they are a new user (likely just signed up)
+    if (!profile) {
+      // Get name and picture from OAuth (Google/Facebook) or email
+      const socialName = user.user_metadata?.full_name || user.user_metadata?.name || '';
+      const socialPic = user.user_metadata?.avatar_url || user.user_metadata?.picture;
+
+      let finalCloudinaryUrl = defaultAvatar;
+
+      // If they have a social picture, move it to your Cloudinary via Edge Function
+      if (socialPic) {
+        try {
+          console.log("Moving social avatar to Cloudinary...");
+          const { data, error } = await supabase.functions.invoke('fetch-social-avatar', {
+            body: { imageUrl: socialPic }
+          });
+          if (data?.secure_url) {
+            finalCloudinaryUrl = data.secure_url;
+            console.log("Avatar saved to Cloudinary:", finalCloudinaryUrl);
+          }
+        } catch (err) {
+          console.error("Failed to move avatar:", err);
+        }
+      }
+
+      // Insert new profile row into Supabase
+      await supabase.from('UserProfile_Table').insert([{
+        id: user.id,
+        full_name: socialName,
+        avatar_url: finalCloudinaryUrl
+      }]);
+
+      // Update local state so UI reflects immediately
+      profile = { avatar_url: finalCloudinaryUrl, full_name: socialName };
+    }
+
+    // 3. Set the avatar image
+    avatar.src = profile.avatar_url || defaultAvatar;
+    avatar.title = profile.full_name || user.email;
+
+    avatar.addEventListener('click', () => {
+      window.location.href = './ProfilePage/ProfileIndex.html';
+    });
 
   } else {
     // --- User is NOT LOGGED IN ---
@@ -76,24 +124,66 @@ document.getElementById('footerAuthLink')?.addEventListener('click', (e) => {
 
 checkUserSession();
 
-// ---------- Cart helpers ----------
-const CART_KEY = 'godhuli_cart';
-function getCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } }
-function saveCart(cart) { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartCount(); }
-function updateCartCount() {
-  const total = getCart().reduce((s, i) => s + (i.qty || 1), 0);
+// ---------- Cart helpers (Supabase) ----------
+async function updateCartCount() {
+  const { data: { session } } = await supabase.auth.getSession();
+  
   const badge = document.getElementById('CartCount');
-  if (badge) { badge.textContent = total; badge.style.display = total ? 'flex' : 'none'; }
-}
-function addToCart(item, qty = 1) {
-  const cart = getCart();
-  const ex = cart.find(c => c.id === item.id);
-  if (ex) ex.qty = (ex.qty || 1) + qty;
-  else cart.push({ ...item, qty });
-  saveCart(cart);
-}
-updateCartCount();
+  if (!session) {
+    if (badge) badge.style.display = 'none';
+    return;
+  }
 
+  const { data, error } = await supabase
+    .from('CartDataTable')
+    .select('quantity')
+    .eq('user_id', session.user.id);
+
+  if (badge && !error) {
+    const total = data.reduce((sum, item) => sum + item.quantity, 0);
+    badge.textContent = total;
+    badge.style.display = total ? 'flex' : 'none';
+  }
+}
+
+async function addToCart(item, qty = 1) {
+  const { data: { session } } = await supabase.auth.getSession();
+  
+  if (!session) {
+    if (confirm("You must be logged in to add items to your cart. Go to Login page?")) {
+      window.location.href = './LoginPage/LoginIndex.html';
+    }
+    return;
+  }
+
+  // Check if item is already in cart
+  const { data: existing, error: fetchError } = await supabase
+    .from('CartDataTable')
+    .select('id, quantity')
+    .eq('user_id', session.user.id)
+    .eq('goods_id', item.id)
+    .maybeSingle();
+
+  if (fetchError) {
+    console.error("Error checking cart:", fetchError);
+    return;
+  }
+
+  if (existing) {
+    // Update quantity
+    await supabase.from('CartDataTable')
+      .update({ quantity: existing.quantity + qty })
+      .eq('id', existing.id);
+  } else {
+    // Insert new row
+    await supabase.from('CartDataTable')
+      .insert([{ user_id: session.user.id, goods_id: item.id, quantity: qty }]);
+  }
+  
+  await updateCartCount();
+}
+
+// Handle Cart Button Click
 document.getElementById('CartButton')?.addEventListener('click', async () => {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) {
@@ -104,6 +194,9 @@ document.getElementById('CartButton')?.addEventListener('click', async () => {
   }
   window.location.href = './CartPage/CartIndex.html';
 });
+
+// Initialize count on load
+updateCartCount();
 
 // ---------- Block toggling ----------
 const generalBlock = document.getElementById('general-block');
@@ -245,20 +338,14 @@ function renderDetail(item) {
   });
 
   // --- Cart Actions ---
-  document.getElementById('btnAddToCart').addEventListener('click', () => {
-    addToCart({
-      id: item.id, name: item.Goods_Name,
-      price: item.Present_Price, photo: item.PhotoURL, unit: item.Unit
-    }, qty);
+  document.getElementById('btnAddToCart').addEventListener('click', async () => {
+    await addToCart({ id: item.id }, qty);
     alert(`Added ${qty} × ${item.Goods_Name} to cart.`);
   });
 
-  document.getElementById('btnBuyNow').addEventListener('click', () => {
-    addToCart({
-      id: item.id, name: item.Goods_Name,
-      price: item.Present_Price, photo: item.PhotoURL, unit: item.Unit
-    }, qty);
-    window.location.href = './SellingPage/SellingIndex.html';
+  document.getElementById('btnBuyNow').addEventListener('click', async () => {
+    await addToCart({ id: item.id }, qty);
+    window.location.href = './CartPage/CartIndex.html';
   });
 
   showDetail();

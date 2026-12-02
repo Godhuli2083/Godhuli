@@ -1,0 +1,188 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  margin: 0 auto;
+  padding: 1rem;
+  background: linear-gradient(135deg, #999, #aaa);
+  color: #000;
+}
+
+#MainBody {
+  width: 90%;
+  max-width: 1000px;
+  background: linear-gradient(135deg, #f77, #faa);
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 10px;
+}
+
+#HeaderBox {
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #333, #555);
+}
+#HeaderBox img { width: 60px; height: 60px; border-radius: 50%; }
+#HeaderBox h1 { font-size: 1.6rem; color: #f00; margin: 0; }
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+}
+
+/* Tables */
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #eee; vertical-align: middle; }
+th { background: #f8f9fa; font-weight: 600; color: #444; }
+
+/* Checkbox styling */
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+/* Cart Item Row */
+.cart-item-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+.cart-item-info:hover h4 {
+  color: #2c7be5;
+  text-decoration: underline;
+}
+.cart-item-info img {
+  width: 50px;
+  height: 66px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.cart-item-info h4 { margin: 0; font-size: 1rem; transition: color 0.2s; }
+.cart-item-info p { margin: 0; font-size: 0.85rem; color: #666; }
+
+/* Quantity Controls */
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.qty-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.qty-btn:hover { background: #ddd; }
+.qty-value { font-weight: bold; min-width: 20px; text-align: center; }
+
+/* Buttons */
+button {
+  padding: .6rem 1.2rem;
+  font-size: .95rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+button:hover { opacity: 0.85; }
+.btn-primary { background: #2c7be5; color: #fff; }
+.btn-secondary { background: #eee; color: #333; border: 1px solid #ccc; }
+.btn-danger { background: #c0392b; color: #fff; padding: .4rem .8rem; font-size: .85rem; }
+
+/* Cart Summary */
+.cart-summary {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed #ddd;
+  max-width: 400px;
+  margin-left: auto;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+}
+.summary-row.total {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #2c7be5;
+  border-top: 1px solid #eee;
+  padding-top: 0.75rem;
+}
+
+/* Modal Styling */
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+.modal-content {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  width: 100%;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.close-detail {
+  position: absolute;
+  top: 10px; right: 10px;
+  width: 36px; height: 36px;
+  background: #eee; border: 1px solid #ccc; border-radius: 50%;
+  font-size: 1.1rem; cursor: pointer;
+}
+.close-detail:hover { background: #ddd; }
+
+/* Detail Popup Content */
+.detail-card img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.detail-card h2 { margin: 0 0 0.5rem; font-size: 1.3rem; }
+.detail-card .price { font-weight: bold; font-size: 1.2rem; color: #2c7be5; margin-bottom: 0.5rem; }
+.detail-card .desc { font-size: 0.9rem; color: #555; margin-bottom: 0.5rem; }
+
+.hidden { display: none !important; }
+/* Add these styles to your CartStyle.css */
+tbody tr {
+  transition: background-color 0.2s;
+}
+tbody tr:hover {
+  background-color: #f9f9f9;
+}
+.clickable-row {
+  cursor: pointer;
+}
+
+/* Prevent text selection inside the clickable row */
+.clickable-row td {
+  user-select: none;
+}

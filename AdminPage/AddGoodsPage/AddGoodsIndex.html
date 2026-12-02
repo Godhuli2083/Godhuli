@@ -6,7 +6,6 @@
   <title>Manage Goods – Godhuli</title>
   <link rel="icon" href="../../icons/icon_192.jpg" type="image/x-icon">
   <link rel="stylesheet" href="AddGoodsStyle.css">
-  <!-- Cropper.js CSS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
 </head>
 <body>
@@ -37,7 +36,7 @@
               </tr>
             </thead>
             <tbody id="goodsTableBody">
-              <tr><td colspan="5">Loading items...</td></tr>
+              <tr><td colspan="6">Loading items...</td></tr>
             </tbody>
           </table>
         </div>
@@ -68,13 +67,18 @@
         </div>
 
         <div class="form-group">
-          <label for="presentPrice">Present Price (Rs.) *</label>
-          <input type="number" id="presentPrice" step="0.01" required>
+          <label for="detailDesc">Detail Description</label>
+          <textarea id="detailDesc" rows="3" style="width: 100%; padding: .6rem; border: 1px solid #ccc; border-radius: 6px; font-family: inherit;"></textarea>
         </div>
 
         <div class="form-group">
-          <label for="discountRate">Discount Rate (%)</label>
-          <input type="number" id="discountRate" step="0.1" value="0">
+          <label for="previousPrice">Previous Price (Rs.)</label>
+          <input type="number" id="previousPrice" step="0.01">
+        </div>
+
+        <div class="form-group">
+          <label for="presentPrice">Present Price (Rs.) *</label>
+          <input type="number" id="presentPrice" step="0.01" required>
         </div>
 
         <div class="form-group">
@@ -116,9 +120,10 @@
         <img id="viewImg" src="" alt="Item" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px;">
       </div>
       <p><strong>Name:</strong> <span id="viewName"></span></p>
-      <p><strong>Description:</strong> <span id="viewDesc"></span></p>
-      <p><strong>Price:</strong> Rs. <span id="viewPrice"></span></p>
-      <p><strong>Discount:</strong> <span id="viewDiscount"></span>%</p>
+      <p><strong>Short Desc:</strong> <span id="viewShortDesc"></span></p>
+      <p><strong>Detail Desc:</strong> <span id="viewDetailDesc"></span></p>
+      <p><strong>Previous Price:</strong> Rs. <span id="viewPreviousPrice"></span></p>
+      <p><strong>Present Price:</strong> Rs. <span id="viewPrice"></span></p>
       <p><strong>Stock:</strong> <span id="viewStock"></span> <span id="viewUnit"></span></p>
       
       <div class="modal-actions">
@@ -141,7 +146,6 @@
     </div>    
   </div>
   
-  <!-- Cropper.js Script -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
   <script type="module" src="AddGoodsScript.js"></script>
 </body>

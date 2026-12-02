@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Profile – Godhuli</title>
+  <link rel="icon" href="../icons/icon_192.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="ProfileStyle.css">
+  
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Cropper CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
+</head>
+<body>
+  <div id="MainBody">
+    <div id="HeaderBox">
+      <img src="../icons/icon_192.jpg" alt="Godhuli logo">
+      <h1>My Profile</h1>
+    </div>
+
+    <main>
+      <div style="margin-bottom: 1rem;">
+        <button class="btn-secondary" onclick="window.location.href='../index.html'">← Back to Home</button>
+      </div>
+
+      <div class="card" id="loadingCard"><p>Loading profile...</p></div>
+
+      <div class="card hidden" id="profileCard">
+        <form id="profileForm">
+          
+          <!-- Profile Picture -->
+          <div class="profile-pic-section">
+            <img id="avatarPreview" src="https://via.placeholder.com/100" alt="Profile Picture">
+            <div>
+              <label for="avatarFile" class="btn-secondary" style="display:inline-block; cursor:pointer;">Change Profile Picture</label>
+              <input type="file" id="avatarFile" accept="image/*" style="display:none;">
+            </div>
+          </div>
+
+          <!-- Basic Info -->
+          <div class="form-group">
+            <label>Email (Cannot be changed)</label>
+            <input type="email" id="emailDisplay" disabled style="background: #eee;">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" placeholder="John Doe">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="mobile">Mobile Number</label>
+              <input type="tel" id="mobile" placeholder="98XXXXXXXX">
+            </div>
+            <div class="form-group">
+              <label for="altMobile">Alternative Mobile</label>
+              <input type="tel" id="altMobile" placeholder="98XXXXXXXX">
+            </div>
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 1.5rem 0;">
+
+          <!-- Map Selection -->
+          <h3>Pinpoint Address on Map</h3>
+          <p style="font-size: 0.85rem; color: #666; margin-bottom: 0.5rem;">Click on the map to autofill street details (Note: Map data in Nepal may be incomplete).</p>
+          <div id="map" style="height: 250px; width: 100%; border-radius: 8px; margin-bottom: 1.5rem; z-index: 1;"></div>
+
+          <!-- Permanent Address -->
+          <h3>Permanent Address</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Country</label><input type="text" id="permCountry" value="Nepal" readonly></div>
+            <div class="form-group">
+              <label>Province</label>
+              <select id="permProvince">
+                <option value="">Select Province</option>
+                <option value="Koshi">Koshi</option>
+                <option value="Madhesh">Madhesh</option>
+                <option value="Bagmati">Bagmati</option>
+                <option value="Gandaki">Gandaki</option>
+                <option value="Lumbini">Lumbini</option>
+                <option value="Karnali">Karnali</option>
+                <option value="Sudurpashchim">Sudurpashchim</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>District</label><input type="text" id="permDistrict"></div>
+            <div class="form-group"><label>VDC/Municipality</label><input type="text" id="permMunicipality"></div>
+            <div class="form-group"><label>Ward No.</label><input type="text" id="permWard"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Street</label><input type="text" id="permStreet"></div>
+            <div class="form-group"><label>Tol/Locality</label><input type="text" id="permTol"></div>
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 1.5rem 0;">
+
+          <!-- Billing Address -->
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3>Billing Address</h3>
+            <label style="font-weight: normal; cursor: pointer;">
+              <input type="checkbox" id="sameAddress" style="width: auto; margin-right: 5px;"> Same as Permanent
+            </label>
+          </div>
+          
+          <div id="billingAddressFields">
+            <div class="form-row">
+              <div class="form-group"><label>Country</label><input type="text" id="billCountry" value="Nepal" readonly></div>
+              <div class="form-group">
+                <label>Province</label>
+                <select id="billProvince">
+                  <option value="">Select Province</option>
+                  <option value="Koshi">Koshi</option>
+                  <option value="Madhesh">Madhesh</option>
+                  <option value="Bagmati">Bagmati</option>
+                  <option value="Gandaki">Gandaki</option>
+                  <option value="Lumbini">Lumbini</option>
+                  <option value="Karnali">Karnali</option>
+                  <option value="Sudurpashchim">Sudurpashchim</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>District</label><input type="text" id="billDistrict"></div>
+              <div class="form-group"><label>VDC/Municipality</label><input type="text" id="billMunicipality"></div>
+              <div class="form-group"><label>Ward No.</label><input type="text" id="billWard"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Street</label><input type="text" id="billStreet"></div>
+              <div class="form-group"><label>Tol/Locality</label><input type="text" id="billTol"></div>
+            </div>
+          </div>
+
+          <p id="profileMsg" class="msg"></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="btnSave">Save Profile</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: Crop Image -->
+  <div id="cropModal" class="modal hidden" style="z-index: 2000;">
+    <div class="modal-content" style="max-width: 500px; text-align: center;">
+      <h2>Crop Profile Picture (1:1)</h2>
+      <div style="max-height: 50vh; overflow: hidden; margin-bottom: 1rem; background: #000;">
+        <img id="cropImage" src="" alt="Crop" style="max-width: 100%; display: block;">
+      </div>
+      <div class="modal-actions" style="justify-content: center;">
+        <button type="button" class="btn-secondary" id="btnCancelCrop">Cancel</button>
+        <button type="button" class="btn-primary" id="btnApplyCrop">Crop & Upload</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Cropper JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+  
+  <script type="module" src="ProfileScript.js"></script>
+</body>
+</html>
