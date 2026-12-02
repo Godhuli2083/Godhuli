@@ -72,9 +72,10 @@
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
-        .then(reg => console.log('SW registered!', reg))
-        .catch(err => console.log('SW registration failed:', err));
+      // The { scope: './' } tells it to control the whole folder
+      navigator.serviceWorker.register('./sw.js', { scope: './' })
+        .then(reg => console.log('SW Registered successfully!', reg))
+        .catch(err => console.error('SW Registration failed:', err));
     });
   }
 </script>
